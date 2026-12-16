@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Living Strata — Website Redesign Concept</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#12315a; --sky:#3fa9f5; --sky-2:#8fd3ff; --mist:#eef6fc;
+  --gold:#e8b04b; --ink:#152238; --muted:#5b6b82; --line:#dde6ef; --white:#fff;
+  --r:18px; --shadow:0 20px 50px -20px rgba(11,31,58,.35);
+  --serif:"Fraunces Variable",Georgia,serif; --sans:"Inter Variable",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1200px,92vw);margin:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--sky)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;transition:.35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(232,176,75,.8)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--sky);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ---------- Top utility bar ---------- */
+.utility{background:var(--navy);color:#c9d8ea;font-size:.82rem}
+.utility .wrap{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;gap:1rem;flex-wrap:wrap}
+.utility a:hover{color:var(--gold)}
+.utility .u-left,.utility .u-right{display:flex;gap:1.4rem;align-items:center}
+.pill{background:rgba(255,255,255,.08);padding:.25rem .8rem;border-radius:99px}
+
+/* ---------- Header ---------- */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+header.nav.scrolled{border-color:var(--line);box-shadow:0 8px 30px -18px rgba(11,31,58,.4)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:.8rem}
+.logo img{height:54px;width:auto}
+.logo .fallback{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--navy);display:none}
+.menu{display:flex;gap:.3rem;align-items:center}
+.menu a{padding:.6rem 1rem;border-radius:99px;font-weight:500;font-size:.95rem;color:var(--ink);transition:.25s;position:relative}
+.menu a:hover{background:var(--mist)}
+.menu a.active{color:var(--sky)}
+.menu a.active::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--sky);transform:translateX(-50%)}
+.nav-cta{display:flex;gap:.6rem;align-items:center}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--mist)}
+.burger span{display:block;width:20px;height:2px;background:var(--navy);margin:4px auto;transition:.3s}
+
+/* ---------- Pages ---------- */
+.page{display:none;animation:pageIn .7s cubic-bezier(.2,.8,.2,1)}
+.page.show{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:88vh;color:#fff;overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(180deg,#071630 0%,#0f2f5c 45%,#2b6fb0 78%,#7cc4f2 100%)}
+.hero .stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 15%,#fff8,transparent),radial-gradient(1px 1px at 70% 10%,#fff9,transparent),radial-gradient(1.5px 1.5px at 85% 30%,#fff6,transparent),radial-gradient(1px 1px at 40% 25%,#fff7,transparent),radial-gradient(1px 1px at 10% 40%,#fff5,transparent);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.4}}
+.cloud{position:absolute;border-radius:50%;filter:blur(30px);background:rgba(255,255,255,.18);animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;pointer-events:none}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:5rem 0 9rem}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem)}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero .lead{color:#d6e6f7;margin:1.4rem 0 2.2rem}
+.hero .ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.typed{border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px);border-radius:28px;padding:2rem;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .2s}
+.hero-card h3{font-size:1.5rem;margin-bottom:.3rem}
+.hero-card p{color:#cfe1f3;font-size:.92rem}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.4rem}
+.promise div{background:rgba(255,255,255,.1);border-radius:14px;padding:1rem}
+.promise b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--gold);line-height:1}
+.promise small{color:#d6e6f7;font-size:.8rem}
+.award{position:absolute;right:-18px;top:-30px;width:110px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;color:#fff;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.8}
+.scroll-cue i{width:22px;height:36px;border:2px solid #fff;border-radius:12px;position:relative}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translate(-50%,12px);opacity:0}}
+
+/* ---------- Quick actions ---------- */
+.quick{position:relative;z-index:5;margin-top:-70px}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.q{background:#fff;border-radius:var(--r);padding:1.5rem;box-shadow:var(--shadow);display:flex;gap:1rem;align-items:center;transition:.35s;border:1px solid var(--line)}
+.q:hover{transform:translateY(-6px);border-color:var(--sky)}
+.q .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--mist);color:var(--sky);flex:none;transition:.35s}
+.q:hover .ic{background:var(--sky);color:#fff;transform:rotate(-8deg)}
+.q b{display:block;font-size:1rem}
+.q small{color:var(--muted);font-size:.82rem}
+
+section.block{padding:7rem 0}
+.center{text-align:center}
+.center .lead{margin:1rem auto 0}
+
+/* ---------- About split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.collage{position:relative;height:520px}
+.collage .ph{position:absolute;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--navy-2),var(--sky))}
+.collage .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.collage .ph:hover img{transform:scale(1.08)}
+.ph1{width:62%;height:70%;left:0;top:0}
+.ph2{width:50%;height:48%;right:0;top:18%;border:8px solid #fff}
+.ph3{width:46%;height:40%;left:18%;bottom:0;border:8px solid #fff}
+.badge{position:absolute;right:4%;bottom:6%;background:var(--navy);color:#fff;border-radius:20px;padding:1.2rem 1.4rem;box-shadow:var(--shadow);z-index:2}
+.badge b{font-family:var(--serif);font-size:2.4rem;color:var(--gold);line-height:1}
+.checks{list-style:none;margin:1.8rem 0 2.2rem;display:grid;gap:.9rem}
+.checks li{display:flex;gap:.8rem;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--mist);color:var(--sky);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+
+/* ---------- Pillars ---------- */
+.pillars{background:var(--mist);position:relative;overflow:hidden}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.card{background:#fff;border-radius:22px;padding:2.2rem;border:1px solid var(--line);transition:.45s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--navy),var(--navy-2));opacity:0;transition:.45s;z-index:0}
+.card>*{position:relative;z-index:1}
+.card:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card:hover,.card:hover p{color:#fff}
+.card:hover .num{color:var(--gold)}
+.card .num{font-family:var(--serif);font-size:3rem;color:var(--line);line-height:1;transition:.45s}
+.card h3{font-size:1.45rem;margin:1rem 0 .6rem}
+.card p{color:var(--muted);transition:.45s}
+.card .icimg{width:64px;height:64px;object-fit:contain;margin-bottom:.5rem}
+
+/* ---------- Stats band ---------- */
+.band{background:var(--navy);color:#fff;padding:4.5rem 0;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(63,169,245,.35),transparent 70%);right:-200px;top:-250px}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;z-index:1}
+.stat b{font-family:var(--serif);font-size:3.4rem;color:var(--gold);display:block;line-height:1}
+.stat span{color:#bcd0e6;font-size:.95rem}
+
+/* ---------- Services ---------- */
+.svc-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:2.5rem 0}
+.svc-tabs button{padding:.65rem 1.3rem;border-radius:99px;border:1px solid var(--line);font-weight:500;transition:.25s}
+.svc-tabs button.on,.svc-tabs button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.svc{padding:1.8rem;border-radius:20px;border:1px solid var(--line);background:#fff;transition:.4s;cursor:pointer}
+.svc:hover{border-color:var(--sky);transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc .ic{width:48px;height:48px;border-radius:12px;background:var(--mist);display:grid;place-items:center;color:var(--sky);margin-bottom:1rem;font-size:1.4rem}
+.svc h4{font-size:1.05rem;margin-bottom:.35rem}
+.svc p{font-size:.88rem;color:var(--muted)}
+.svc.hide{display:none}
+
+/* ---------- Difference ---------- */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.diff .img{min-height:460px;background:linear-gradient(135deg,var(--navy),var(--sky));position:relative}
+.diff .img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;mix-blend-mode:luminosity;opacity:.55}
+.diff .img .over{position:absolute;inset:0;display:flex;align-items:flex-end;padding:2.5rem;color:#fff;background:linear-gradient(transparent,rgba(11,31,58,.85))}
+.diff .img .over h3{font-size:2.2rem}
+.diff .txt{padding:3.5rem;background:#fff}
+.acc{border-bottom:1px solid var(--line)}
+.acc button{width:100%;text-align:left;padding:1.2rem 0;font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
+.acc button i{width:30px;height:30px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-style:normal;transition:.3s;color:var(--sky)}
+.acc.open button i{transform:rotate(45deg);background:var(--sky);color:#fff}
+.acc .body{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--muted)}
+.acc.open .body{max-height:200px}
+.acc .body p{padding-bottom:1.2rem}
+
+/* ---------- Pricing ---------- */
+.toggle{display:inline-flex;background:var(--mist);border-radius:99px;padding:5px;margin-top:2rem;position:relative}
+.toggle button{padding:.7rem 1.4rem;border-radius:99px;font-weight:600;position:relative;z-index:1;transition:color .3s}
+.toggle button.on{color:#fff}
+.toggle .knob{position:absolute;top:5px;bottom:5px;border-radius:99px;background:var(--navy);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;text-align:left}
+.plan{border:1px solid var(--line);border-radius:24px;padding:2.4rem;transition:.4s;background:#fff}
+.plan.feat{background:var(--navy);color:#fff;transform:scale(1.04);border-color:var(--navy);box-shadow:var(--shadow)}
+.plan.feat .lead,.plan.feat li{color:#c9d8ea}
+.plan .tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:.72rem;font-weight:700;padding:.3rem .8rem;border-radius:99px;margin-bottom:1rem;letter-spacing:.08em}
+.plan h3{font-size:1.7rem}
+.plan ul{list-style:none;margin:1.5rem 0 2rem;display:grid;gap:.7rem}
+.plan li{padding-left:1.6rem;position:relative;color:var(--muted);font-size:.95rem}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--sky)}
+.plan.dim{opacity:.45;filter:saturate(.4)}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;border-radius:32px;overflow:hidden;padding:5rem 4rem;color:#fff;background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 50%,#2b6fb0 100%)}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(232,176,75,.35),transparent 40%),radial-gradient(circle at 10% 90%,rgba(63,169,245,.4),transparent 45%)}
+.cta .wrap2{position:relative;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.cta h2{max-width:16ch}
+
+/* ---------- Page hero (inner) ---------- */
+.phero{background:linear-gradient(135deg,var(--navy),var(--navy-2) 60%,#2b6fb0);color:#fff;padding:6rem 0 5rem;position:relative;overflow:hidden}
+.phero h1{font-size:clamp(2.4rem,5vw,4rem)}
+.phero .lead{color:#cfe1f3;margin-top:1rem}
+.crumb{font-size:.85rem;color:#9fbbd9;margin-bottom:1rem}
+.phero .ring{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;border:60px solid rgba(255,255,255,.05)}
+
+/* ---------- Form ---------- */
+.form-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;margin-top:-60px;position:relative;z-index:2}
+.side{background:var(--navy);color:#fff;border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);align-self:start}
+.side h3{font-size:1.6rem;margin-bottom:1rem}
+.side .steps{list-style:none;display:grid;gap:1.2rem;margin-top:1.5rem}
+.side .steps li{display:flex;gap:1rem;align-items:center;color:#9fbbd9;transition:.3s}
+.side .steps li span{width:38px;height:38px;border-radius:50%;border:1.5px solid #9fbbd9;display:grid;place-items:center;font-weight:700;flex:none;transition:.3s}
+.side .steps li.on{color:#fff}
+.side .steps li.on span{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.side .steps li.done span{background:var(--sky);border-color:var(--sky);color:#fff}
+.formcard{background:#fff;border-radius:24px;padding:2.8rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+.progress{height:6px;background:var(--mist);border-radius:6px;overflow:hidden;margin-bottom:2rem}
+.progress i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--sky),var(--gold));transition:width .5s}
+.fstep{display:none;animation:pageIn .5s}
+.fstep.on{display:block}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.fgrid .full{grid-column:1/-1}
+.field{position:relative}
+.field input,.field select,.field textarea{width:100%;padding:1.35rem 1rem .55rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fbfdff;transition:.25s;outline:none}
+.field textarea{min-height:110px;resize:vertical}
+.field label{position:absolute;left:1rem;top:.95rem;color:var(--muted);pointer-events:none;transition:.2s;font-size:.95rem}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(63,169,245,.15)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{top:.4rem;font-size:.72rem;color:var(--sky);font-weight:600}
+.yn{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.9rem 1rem;border:1.5px solid var(--line);border-radius:12px}
+.yn span{font-size:.95rem}
+.yn div{display:flex;gap:.4rem}
+.yn button{padding:.4rem 1rem;border-radius:99px;border:1px solid var(--line);font-size:.85rem;transition:.2s}
+.yn button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.factions{display:flex;justify-content:space-between;margin-top:2rem}
+.success{text-align:center;padding:2rem 0}
+.success .tick{width:90px;height:90px;border-radius:50%;background:var(--mist);display:grid;place-items:center;margin:0 auto 1.5rem;color:var(--sky);font-size:2.6rem;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:-60px;position:relative;z-index:2}
+.ccard{background:#fff;border-radius:22px;padding:2.2rem;box-shadow:var(--shadow);border:1px solid var(--line);transition:.35s}
+.ccard:hover{transform:translateY(-6px)}
+.ccard .ic{width:56px;height:56px;border-radius:16px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.2rem}
+.ccard h4{font-size:1.15rem;margin-bottom:.3rem}
+.ccard p,.ccard a{color:var(--muted)}
+.ccard a:hover{color:var(--sky)}
+.map{margin-top:3rem;border-radius:24px;overflow:hidden;height:380px;position:relative;background:#dce9f5}
+.map svg{width:100%;height:100%}
+.pin{position:absolute;left:52%;top:45%;transform:translate(-50%,-100%)}
+.pin b{display:block;background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:12px;font-size:.85rem;white-space:nowrap;box-shadow:var(--shadow)}
+.pin i{display:block;width:18px;height:18px;background:var(--gold);border:4px solid #fff;border-radius:50%;margin:.4rem auto 0;box-shadow:0 0 0 0 rgba(232,176,75,.7);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 22px rgba(232,176,75,0)}}
+
+/* ---------- Footer ---------- */
+footer{background:#071630;color:#9fb2c8;padding:5rem 0 2rem;margin-top:7rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:3rem}
+footer h5{color:#fff;font-size:1rem;margin-bottom:1.1rem;font-family:var(--sans)}
+footer ul{list-style:none;display:grid;gap:.6rem;font-size:.92rem}
+footer a:hover{color:var(--gold)}
+footer .flogo{background:#fff;display:inline-block;padding:.7rem 1rem;border-radius:14px;margin-bottom:1.2rem}
+footer .flogo img{height:42px}
+.socials{display:flex;gap:.6rem;margin-top:1.2rem}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid #2a3f5c;display:grid;place-items:center;font-size:.8rem;font-weight:700;transition:.3s}
+.socials a:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.legal{border-top:1px solid #1d3352;margin-top:3rem;padding-top:1.6rem;display:flex;justify-content:space-between;font-size:.8rem;flex-wrap:wrap;gap:1rem}
+
+/* ---------- Misc ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(232,176,75,.9);transition:.3s}
+.fab:hover{transform:scale(1.1) rotate(-10deg)}
+.poc-flag{position:fixed;left:16px;bottom:16px;z-index:60;background:rgba(11,31,58,.9);color:#fff;font-size:.72rem;padding:.45rem .8rem;border-radius:99px;letter-spacing:.06em}
+.cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(63,169,245,.12),transparent 65%);transform:translate(-50%,-50%);z-index:0;transition:opacity .3s}
+.toast{position:fixed;top:100px;left:50%;transform:translate(-50%,-30px);background:var(--navy);color:#fff;padding:.9rem 1.4rem;border-radius:14px;opacity:0;transition:.4s;z-index:100;box-shadow:var(--shadow);font-size:.92rem}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .menu,.nav-cta .btn-navy{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:#fff;padding:1rem;box-shadow:var(--shadow)}
+  .hero .wrap,.split,.diff,.form-shell,footer .cols{grid-template-columns:1fr}
+  .quick .wrap,.svc-grid,.band .wrap{grid-template-columns:1fr 1fr}
+  .grid3,.plans,.contact-grid{grid-template-columns:1fr}
+  .plan.feat{transform:none}
+  .collage{height:420px}
+  .utility .u-left{display:none}
+  .cta{padding:3rem 2rem}
+}
+@media (max-width:560px){.quick .wrap,.svc-grid,.fgrid{grid-template-columns:1fr}.band .wrap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <div class="u-left">
+      <span class="pill">⏱ Calls, emails &amp; work orders actioned within 2 hours</span>
+      <span>Level 7, 234 George Street, Sydney</span>
+    </div>
+    <div class="u-right">
+      <a href="tel:0292991100">☎ 02 9299 1100</a>
+      <a href="mailto:enquiries@skylivingstrata.com.au">✉ enquiries@skylivingstrata.com.au</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="nav" id="hdr">
+  <div class="wrap">
+    <a href="#home" class="logo" data-go="home">
+      <img src="https://skylivingstrata.com.au/wp-content/themes/skylivingstrata/images/logo.png" alt="Sky Living Strata" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="fallback">Sky Living Strata</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home" data-go="home" class="active">Home</a>
+      <a href="#about" data-go="about">Our Profile</a>
+      <a href="#services" data-go="services">Services</a>
+      <a href="#pricing" data-go="pricing">Pricing</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-navy" href="#proposal" data-go="proposal">Request a Proposal
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="page show" id="p-home">
+  <section class="hero" id="hero">
+    <div class="stars"></div>
+    <div class="cloud" style="width:420px;height:120px;top:18%;animation-duration:70s"></div>
+    <div class="cloud" style="width:300px;height:90px;top:34%;animation-duration:95s;animation-delay:-40s"></div>
+    <div class="cloud" style="width:520px;height:140px;top:8%;animation-duration:120s;animation-delay:-80s"></div>
+    <svg class="skyline" id="skyline" viewBox="0 0 1440 400" preserveAspectRatio="none"></svg>
+
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--sky-2)">Boutique Strata Management · Sydney</p>
+        <h1 style="margin-top:1rem">Strata management that <em>actually</em> answers.</h1>
+        <p class="lead">Excellence in service, guaranteed. We listen, we act on your directions, and we keep you informed on <span class="typed" id="typed">finances</span></p>
+        <div class="ctas">
+          <a href="#proposal" data-go="proposal" class="btn btn-gold">Request a Proposal
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#about" data-go="about" class="btn btn-ghost">Discover Our Profile</a>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div class="hero-card" id="tilt">
+          <img class="award" src="https://skylivingstrata.com.au/wp-content/themes/skylivingstrata/images/award-wining.png" alt="Award winning" onerror="this.remove()">
+          <h3>Our Service Promise</h3>
+          <p>Every owners corporation gets the same commitment — no matter how big or small.</p>
+          <div class="promise">
+            <div><b data-count="2">0</b><small>hours max to answer calls, reply to emails &amp; issue work orders</small></div>
+            <div><b>Now</b><small>Emergencies actioned immediately</small></div>
+            <div><b>Same</b><small>day invoice processing</small></div>
+            <div><b data-count="1">0</b><small>dedicated strata manager, long-term</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><i></i>Scroll</div>
+  </section>
+
+  <div class="quick">
+    <div class="wrap">
+      <a class="q reveal" href="#proposal" data-go="proposal"><div class="ic">📝</div><div><b>Request a Proposal</b><small>Tailored quote for your building</small></div></a>
+      <a class="q reveal d1" href="https://www.deft.com.au/access/index.aspx?a=108944&dl=deft" target="_blank"><div class="ic">💳</div><div><b>Pay Levies</b><small>Secure payment via DEFT</small></div></a>
+      <a class="q reveal d2" href="https://www.lookatmystrata.com.au/?aid=195719" target="_blank"><div class="ic">🔐</div><div><b>Owners Login</b><small>Your strata records, 24/7</small></div></a>
+      <a class="q reveal d3" href="#contact" data-go="contact"><div class="ic">💬</div><div><b>Contact Us</b><small>Talk to a real person</small></div></a>
+    </div>
+  </div>
+
+  <!-- About split -->
+  <section class="block">
+    <div class="wrap split">
+      <div class="collage reveal">
+        <div class="ph ph1"><img src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile2.jpg?ssl=1" alt="" onerror="this.remove()"></div>
+        <div class="ph ph2"><img src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile3.jpg?ssl=1" alt="" onerror="this.remove()"></div>
+        <div class="ph ph3"><img src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile3-1.jpg?ssl=1" alt="" onerror="this.remove()"></div>
+        <div class="badge"><b>100%</b><br><small>Independent — no related-party partnerships</small></div>
+      </div>
+      <div class="reveal d1">
+        <p class="eyebrow">Our Profile</p>
+        <h2 style="margin:.8rem 0 1.2rem">A boutique firm with the reach of a network.</h2>
+        <p class="lead">We manage all types of owners corporations — no property is too big or too small. Behind every building is an independent network of maintenance, legal, financial and consulting professionals.</p>
+        <ul class="checks">
+          <li>Full transparency on finances, maintenance and day-to-day matters — including status and expected completion.</li>
+          <li>Compliance-first management that protects long-term property value.</li>
+          <li>Competitive, public-sector-style tendering and value-for-money principles.</li>
+        </ul>
+        <a href="#about" data-go="about" class="btn btn-navy">Learn More About Us
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section class="band">
+    <div class="wrap">
+      <div class="stat reveal"><b><span data-count="2">0</span>hr</b><span>Response guarantee</span></div>
+      <div class="stat reveal d1"><b><span data-count="14">0</span>+</b><span>Specialist services</span></div>
+      <div class="stat reveal d2"><b><span data-count="4">0</span></b><span>Core pillars of quality</span></div>
+      <div class="stat reveal d3"><b><span data-count="0">0</span></b><span>Conflicts of interest</span></div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="block pillars">
+    <div class="wrap center">
+      <p class="eyebrow">Why Sky Living</p>
+      <h2 style="margin-top:.8rem">Three reasons owners stay with us.</h2>
+      <div class="grid3" style="text-align:left">
+        <div class="card reveal"><div class="num">01</div><h3>Top Quality Service</h3><p>Proactive, compliance-focused management designed to maintain — and grow — the value of your property.</p></div>
+        <div class="card reveal d1"><div class="num">02</div><h3>Competitive Pricing</h3><p>Choose an all-inclusive fee for predictable budgeting, a standard model where you pay only for what you use, or a custom mix.</p></div>
+        <div class="card reveal d2"><div class="num">03</div><h3>Independent &amp; Unique</h3><p>No partnerships with related industry firms. Every recommendation we make is in your interest — and only yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="block">
+    <div class="wrap center">
+      <p class="eyebrow">Our Mission</p>
+      <h2 style="margin-top:.8rem">Built on four core areas.</h2>
+      <p class="lead">A Service Promise backed by tailored services and a team that keeps learning.</p>
+      <div class="svc-grid" style="margin-top:3.5rem;text-align:left">
+        <div class="svc reveal"><img class="icimg" style="width:72px;height:64px;object-fit:contain;margin-bottom:1rem" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/mission1.png?fit=210%2C190&ssl=1" alt="" onerror="this.outerHTML='<div class=ic>👥</div>'"><h4>People &amp; Culture</h4><p>Values-driven people who own the outcome for every client.</p></div>
+        <div class="svc reveal d1"><img class="icimg" style="width:72px;height:64px;object-fit:contain;margin-bottom:1rem" src="https://i2.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/mission2.png?fit=210%2C190&ssl=1" alt="" onerror="this.outerHTML='<div class=ic>🤝</div>'"><h4>Service Promise</h4><p>Two-hour responses and immediate action on emergencies.</p></div>
+        <div class="svc reveal d2"><img class="icimg" style="width:72px;height:64px;object-fit:contain;margin-bottom:1rem" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/mission3.png?fit=210%2C190&ssl=1" alt="" onerror="this.outerHTML='<div class=ic>🎓</div>'"><h4>Continual Education</h4><p>Up to date on legislation, compliance and best practice.</p></div>
+        <div class="svc reveal d3"><img class="icimg" style="width:72px;height:64px;object-fit:contain;margin-bottom:1rem" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/mission4.png?fit=210%2C190&ssl=1" alt="" onerror="this.outerHTML='<div class=ic>💻</div>'"><h4>Technology Solutions</h4><p>Online levies, owner portals and real-time visibility.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Difference -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap diff reveal">
+      <div class="img">
+        <img src="https://i1.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/difference.jpg?ssl=1" alt="" onerror="this.remove()">
+        <div class="over"><div><p class="eyebrow" style="color:var(--gold)">Our Differences</p><h3>Small enough to care.<br>Big enough to deliver.</h3></div></div>
+      </div>
+      <div class="txt">
+        <div class="acc open"><button>We Think Customer<i>+</i></button><div class="body"><p>Every decision starts with the owners corporation — we listen first and act on your directions.</p></div></div>
+        <div class="acc"><button>We Think Competitive<i>+</i></button><div class="body"><p>Transparent, competitive fees and genuine tendering on every service your building needs.</p></div></div>
+        <div class="acc"><button>We Think Service<i>+</i></button><div class="body"><p>Answered calls, replied emails and issued work orders — all within two hours.</p></div></div>
+        <div class="acc"><button>We Think Values<i>+</i></button><div class="body"><p>A smaller, flexible firm where you keep the same designated strata manager for the long term.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap"><div class="cta reveal"><div class="wrap2">
+    <div><p class="eyebrow" style="color:var(--gold)">Ready when you are</p><h2 style="margin-top:.6rem">Let's raise the standard for your building.</h2></div>
+    <a href="#proposal" data-go="proposal" class="btn btn-gold">Get Your Free Proposal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div></section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="p-about">
+  <section class="phero"><div class="ring"></div><div class="wrap">
+    <p class="crumb">Home / Our Profile</p>
+    <h1>Our Profile</h1>
+    <p class="lead">A boutique strata management company providing a superior customer experience.</p>
+  </div></section>
+  <section class="block">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2 style="margin:.8rem 0 1.2rem">Service, knowledge and transparency — every single day.</h2>
+        <p class="lead" style="margin-bottom:1rem">Sky Living Strata handles all types of owners corporations. We stress responsiveness, deep strata knowledge and genuine service in every interaction.</p>
+        <p class="lead">Owners can see financial, maintenance and day-to-day matters at any time, including current status and expected completion — no chasing required.</p>
+      </div>
+      <div class="collage reveal d1" style="height:440px">
+        <div class="ph ph1" style="width:70%;height:80%"><img src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile3-1.jpg?ssl=1" alt="" onerror="this.remove()"></div>
+        <div class="ph ph2" style="top:30%;height:60%"><img src="https://i2.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile_top.png?ssl=1" alt="" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block pillars">
+    <div class="wrap center">
+      <p class="eyebrow">How we're different</p>
+      <h2 style="margin-top:.8rem">Independent by design.</h2>
+      <div class="grid3" style="text-align:left">
+        <div class="card reveal"><img class="icimg" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile1.png?fit=110%2C110&ssl=1" alt="" onerror="this.remove()"><h3>No conflicts</h3><p>No partnerships with related service providers — so advice is never compromised.</p></div>
+        <div class="card reveal d1"><img class="icimg" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile2.png?fit=122%2C110&ssl=1" alt="" onerror="this.remove()"><h3>Fair tendering</h3><p>Public-sector-style competitive tendering and value-for-money principles on every job.</p></div>
+        <div class="card reveal d2"><img class="icimg" src="https://i0.wp.com/skylivingstrata.com.au/wp-content/uploads/2015/10/profile3.png?fit=110%2C110&ssl=1" alt="" onerror="this.remove()"><h3>Raising the bar</h3><p>We aim to improve the reputation of the whole strata industry, one building at a time.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="page" id="p-services">
+  <section class="phero"><div class="ring"></div><div class="wrap">
+    <p class="crumb">Home / Services</p>
+    <h1>Everything your building needs.</h1>
+    <p class="lead">One designated strata manager, backed by an independent network of specialists.</p>
+  </div></section>
+  <section class="block" style="padding-top:4rem">
+    <div class="wrap">
+      <div class="svc-tabs" id="tabs">
+        <button class="on" data-f="all">All Services</button>
+        <button data-f="fin">Financial</button>
+        <button data-f="prop">Property &amp; Maintenance</button>
+        <button data-f="gov">Governance &amp; Legal</button>
+      </div>
+      <div class="svc-grid" id="svcs"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRICING ================= -->
+<div class="page" id="p-pricing">
+  <section class="phero"><div class="ring"></div><div class="wrap">
+    <p class="crumb">Home / Pricing</p>
+    <h1>Fees that fit the way you budget.</h1>
+    <p class="lead">Competitive management fees with three flexible models.</p>
+  </div></section>
+  <section class="block center">
+    <div class="wrap">
+      <p class="eyebrow">What matters most to your committee?</p>
+      <div class="toggle" id="toggle"><span class="knob" id="knob"></span>
+        <button class="on" data-p="0">Flexibility</button><button data-p="1">Predictability</button><button data-p="2">Something unique</button>
+      </div>
+      <div class="plans">
+        <div class="plan" data-plan="0"><h3>Standard</h3><p class="lead">Pay only for the services you use.</p><ul><li>Core management fee</li><li>Additional services billed as used</li><li>Ideal for smaller or low-activity schemes</li></ul><a href="#proposal" data-go="proposal" class="btn btn-navy">Request a Proposal</a></div>
+        <div class="plan feat" data-plan="1"><span class="tag">MOST POPULAR</span><h3>All-Inclusive</h3><p class="lead">One fee. No surprises.</p><ul><li>Predictable annual budgeting</li><li>Meetings, admin &amp; compliance included</li><li>Designated long-term strata manager</li></ul><a href="#proposal" data-go="proposal" class="btn btn-gold">Request a Proposal</a></div>
+        <div class="plan" data-plan="2"><h3>Customised</h3><p class="lead">Built around your building.</p><ul><li>Mix of fixed and as-used services</li><li>Developers &amp; large complexes</li><li>Tailored reporting</li></ul><a href="#proposal" data-go="proposal" class="btn btn-navy">Request a Proposal</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROPOSAL ================= -->
+<div class="page" id="p-proposal">
+  <section class="phero" style="padding-bottom:8rem"><div class="ring"></div><div class="wrap">
+    <p class="crumb">Home / Request a Proposal</p>
+    <h1>Request a Proposal</h1>
+    <p class="lead">Three quick steps. We'll respond within two hours on business days.</p>
+  </div></section>
+  <section class="wrap form-shell">
+    <aside class="side">
+      <h3>Your proposal in 3 steps</h3>
+      <p style="color:#9fbbd9;font-size:.92rem">Tell us about yourself and your building — we'll tailor a fee model to suit.</p>
+      <ul class="steps" id="steps">
+        <li class="on"><span>1</span>About you</li>
+        <li><span>2</span>Your building</li>
+        <li><span>3</span>Final details</li>
+      </ul>
+    </aside>
+    <div class="formcard">
+      <div class="progress"><i id="bar"></i></div>
+      <form id="pform" onsubmit="return false">
+        <div class="fstep on">
+          <div class="fgrid">
+            <div class="field full"><input placeholder=" " required><label>Name *</label></div>
+            <div class="field"><input type="email" placeholder=" " required><label>Email Address *</label></div>
+            <div class="field"><input type="tel" placeholder=" " required><label>Contact No *</label></div>
+            <div class="yn full"><span>Site Contact?</span><div><button type="button">Yes</button><button type="button">No</button></div></div>
+            <div class="yn full"><span>Are you a Committee Member?</span><div><button type="button">Yes</button><button type="button">No</button></div></div>
+            <div class="yn full"><span>Are you a Developer?</span><div><button type="button">Yes</button><button type="button">No</button></div></div>
+          </div>
+        </div>
+        <div class="fstep">
+          <div class="fgrid">
+            <div class="field"><input placeholder=" "><label>Plan Number *</label></div>
+            <div class="field"><input type="number" placeholder=" "><label>No. of Apartments / Suites *</label></div>
+            <div class="field full"><input placeholder=" "><label>Street Address *</label></div>
+            <div class="field"><input placeholder=" "><label>Suburb *</label></div>
+            <div class="field"><select><option>New South Wales</option><option>Victoria</option><option>Queensland</option><option>Western Australia</option><option>South Australia</option><option>Tasmania</option><option>Australian Capital Territory</option><option>Northern Territory</option></select><label>State *</label></div>
+          </div>
+        </div>
+        <div class="fstep">
+          <div class="fgrid">
+            <div class="field full"><textarea placeholder=" "></textarea><label>Any Other Details</label></div>
+            <div class="field full"><input placeholder=" "><label>Security check: What is 2 + 6? *</label></div>
+          </div>
+        </div>
+        <div class="fstep">
+          <div class="success"><div class="tick">✓</div><h3 style="font-size:1.8rem">Thank you!</h3><p class="lead" style="margin:1rem auto 0">Your request has been received. A strata manager will be in touch within two hours.</p></div>
+        </div>
+        <div class="factions" id="factions">
+          <button type="button" class="btn" id="back" style="visibility:hidden;border:1px solid var(--line)">← Back</button>
+          <button type="button" class="btn btn-navy" id="next">Continue →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="p-contact">
+  <section class="phero" style="padding-bottom:8rem"><div class="ring"></div><div class="wrap">
+    <p class="crumb">Home / Contact</p>
+    <h1>Let's talk strata.</h1>
+    <p class="lead">Phone calls answered. Emails replied to. Within two hours — guaranteed.</p>
+  </div></section>
+  <section class="wrap">
+    <div class="contact-grid">
+      <div class="ccard reveal"><div class="ic">☎</div><h4>Call us</h4><a href="tel:0292991100">02 9299 1100</a></div>
+      <div class="ccard reveal d1"><div class="ic">✉</div><h4>Email us</h4><a href="mailto:enquiries@skylivingstrata.com.au">enquiries@skylivingstrata.com.au</a></div>
+      <div class="ccard reveal d2"><div class="ic">⌂</div><h4>Visit us</h4><p>Level 7, 234 George Street, Sydney<br>PO Box 2345, Strawberry Hills NSW 2012</p></div>
+    </div>
+    <div class="map reveal">
+      <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice">
+        <rect width="1200" height="380" fill="#e3eef8"/>
+        <path d="M0 300 Q300 250 520 320 T1200 280 V380 H0Z" fill="#bcdcf3"/>
+        <g stroke="#fff" stroke-width="14" fill="none"><path d="M0 120 H1200"/><path d="M0 220 H1200"/><path d="M300 0 V380"/><path d="M620 0 V380"/><path d="M900 0 V380"/></g>
+        <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M0 60 H1200"/><path d="M150 0 V380"/><path d="M460 0 V380"/><path d="M760 0 V380"/><path d="M1060 0 V380"/></g>
+        <text x="632" y="110" font-family="Inter Variable,sans-serif" font-size="13" fill="#7b8ea6">George St</text>
+        <text x="40" y="350" font-family="Inter Variable,sans-serif" font-size="13" fill="#6a9cc4">Sydney Harbour</text>
+      </svg>
+      <div class="pin"><b>Sky Living Strata · Level 7, 234 George St</b><i></i></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="flogo"><img src="https://skylivingstrata.com.au/wp-content/themes/skylivingstrata/images/logo.png" alt="Sky Living Strata" onerror="this.parentElement.outerHTML='<h3 style=color:#fff>Sky Living Strata</h3>'"></div>
+        <p style="font-size:.92rem;max-width:34ch">A boutique strata management company providing a superior customer experience.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/skylivingstrata/" target="_blank">f</a>
+          <a href="https://twitter.com/skylivingstrata" target="_blank">X</a>
+          <a href="https://www.linkedin.com/company/sky-living-strata" target="_blank">in</a>
+          <a href="https://www.instagram.com/skylivingstrata/" target="_blank">ig</a>
+        </div>
+      </div>
+      <div><h5>Company</h5><ul><li><a href="#about" data-go="about">Our Profile</a></li><li><a href="#services" data-go="services">Services</a></li><li><a href="#pricing" data-go="pricing">Pricing</a></li><li><a href="#contact" data-go="contact">Contact Us</a></li></ul></div>
+      <div><h5>Owners</h5><ul><li><a href="https://www.deft.com.au/access/index.aspx?a=108944&dl=deft" target="_blank">Pay Levies</a></li><li><a href="https://www.lookatmystrata.com.au/?aid=195719" target="_blank">Owners Login</a></li><li><a href="#proposal" data-go="proposal">Request a Proposal</a></li><li><a href="http://skylivingstrata.com.au/wp-content/uploads/2022/05/Complaint-Handling-Policy.pdf" target="_blank">Complaint Handling Policy</a></li></ul></div>
+      <div><h5>Get in touch</h5><ul><li>02 9299 1100</li><li>enquiries@skylivingstrata.com.au</li><li>Level 7, 234 George Street, Sydney</li><li>PO Box 2345, Strawberry Hills NSW 2012</li></ul></div>
+    </div>
+    <div class="legal"><span>© Sky Living Strata. All rights reserved.</span><span>Liability limited by a scheme approved under Professional Standards Legislation.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="tel:0292991100" title="Call us">☎</a>
+<div class="poc-flag">REDESIGN CONCEPT · POC</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Skyline generator ---------- */
+(function(){
+  const s=document.getElementById('skyline');let h='';
+  // back layer
+  let x=0;while(x<1440){const w=30+Math.random()*60,ht=80+Math.random()*180;h+=`<rect x="${x}" y="${400-ht}" width="${w}" height="${ht}" fill="#1d4a7f" opacity=".55"/>`;x+=w+4}
+  // front layer w/ windows
+  x=0;while(x<1440){const w=40+Math.random()*70,ht=60+Math.random()*150;h+=`<rect x="${x}" y="${400-ht}" width="${w}" height="${ht}" fill="#0a1d38"/>`;
+    for(let wy=400-ht+12;wy<390;wy+=16)for(let wx=x+8;wx<x+w-8;wx+=12)if(Math.random()<.28)h+=`<rect class="win" x="${wx}" y="${wy}" width="5" height="7" fill="#e8b04b" opacity="${.4+Math.random()*.6}"/>`;
+    x+=w+3}
+  s.innerHTML=h;
+  setInterval(()=>{const w=s.querySelectorAll('.win');for(let i=0;i<6;i++){const el=w[Math.random()*w.length|0];el.setAttribute('opacity',Math.random()<.5?0.1:0.9)}},400);
+})();
+
+/* ---------- Router ---------- */
+const pages=['home','about','services','pricing','proposal','contact'];
+function go(id,push=true){
+  if(!pages.includes(id))id='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id==='p-'+id));
+  document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('active',a.dataset.go===id));
+  document.getElementById('menu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(push)history.replaceState(null,'','#'+id);
+  setTimeout(observe,50);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+
+/* ---------- Header shadow ---------- */
+addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>10));
+
+/* ---------- Reveal + counters ---------- */
+let io;
+function observe(){
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(en.target)}}),{threshold:.15});
+  document.querySelectorAll('.page.show .reveal:not(.in)').forEach(el=>io.observe(el));
+}
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const t=+el.dataset.count;let n=0;const st=Math.max(1,Math.ceil(t/30));
+  const i=setInterval(()=>{n=Math.min(t,n+st);el.textContent=n;if(n>=t)clearInterval(i)},40)}
+setTimeout(()=>document.querySelectorAll('.hero [data-count]').forEach(count),600);
+
+/* ---------- Typed text ---------- */
+(function(){const words=['finances.','maintenance.','compliance.','every work order.','your building.'];let w=0,c=0,del=false;const el=document.getElementById('typed');
+  (function tick(){const word=words[w];el.textContent=word.slice(0,c);
+    if(!del&&c<word.length)c++;else if(!del){del=true;return setTimeout(tick,1600)}else if(c>0)c--;else{del=false;w=(w+1)%words.length}
+    setTimeout(tick,del?40:85)})();})();
+
+/* ---------- Tilt card ---------- */
+const tilt=document.getElementById('tilt');
+document.getElementById('hero').addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
+  tilt.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+document.getElementById('hero').addEventListener('mouseleave',()=>tilt.style.transform='');
+
+/* ---------- Cursor glow ---------- */
+const g=document.getElementById('glow');addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+
+/* ---------- Accordion ---------- */
+document.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{const p=b.parentElement;const was=p.classList.contains('open');
+  document.querySelectorAll('.acc').forEach(a=>a.classList.remove('open'));if(!was)p.classList.add('open')});
+
+/* ---------- Services ---------- */
+const S=[['💰','Accounting','Clear, accurate financial statements and budgets.','fin'],['📋','Compliance','Fire safety, WHS and legislative obligations covered.','gov'],
+['🧾','Levy & Debt Collection','Timely levy notices and fair, firm arrears recovery.','fin'],['🗂','Administration','Records, correspondence and owner enquiries handled.','gov'],
+['🔧','Repairs & Maintenance','Work orders issued within two hours, tracked to completion.','prop'],['🛡','Insurance','Building cover sourced, renewed and claims managed.','fin'],
+['⚖️','Legal & By-law Enforcement','Fair, consistent enforcement backed by legal expertise.','gov'],['🏗','Defect Management','Identifying, documenting and resolving building defects.','prop'],
+['📐','Project Management','Capital works delivered on scope, time and budget.','prop'],['🗓','Meeting Management','AGMs and committee meetings run smoothly and compliantly.','gov'],
+['💡','Consulting','Independent advice for committees and developers.','gov'],['🤝','Mediation','Resolving disputes between owners, fast and fairly.','gov'],
+['🔒','Security & Safety Assessments','Reviewing risks to keep residents safe.','prop'],['📊','Transparent Reporting','See status and expected completion on every matter.','fin']];
+document.getElementById('svcs').innerHTML=S.map(s=>`<div class="svc" data-c="${s[3]}"><div class="ic">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.svc[data-c]').forEach(s=>{s.classList.toggle('hide',b.dataset.f!=='all'&&s.dataset.c!==b.dataset.f);s.style.animation='none';s.offsetHeight;s.style.animation='pageIn .5s'})});
+document.getElementById('svcs').addEventListener('click',e=>{const s=e.target.closest('.svc');if(s)toast(`${s.querySelector('h4').textContent} — included in our tailored proposals.`)});
+
+/* ---------- Pricing toggle ---------- */
+function setPlan(i){const bs=document.querySelectorAll('#toggle button'),k=document.getElementById('knob');bs.forEach((b,j)=>b.classList.toggle('on',j==i));
+  k.style.left=bs[i].offsetLeft+'px';k.style.width=bs[i].offsetWidth+'px';
+  document.querySelectorAll('.plan').forEach(p=>{p.classList.toggle('feat',p.dataset.plan==i);p.classList.toggle('dim',p.dataset.plan!=i);
+    p.querySelectorAll('.btn').forEach(b=>b.className='btn '+(p.dataset.plan==i?'btn-gold':'btn-navy'))});}
+document.querySelectorAll('#toggle button').forEach((b,i)=>b.onclick=()=>setPlan(i));
+new MutationObserver(()=>{if(document.getElementById('p-pricing').classList.contains('show'))setPlan(document.querySelector('#toggle button.on').dataset.p)}).observe(document.getElementById('p-pricing'),{attributes:true});
+
+/* ---------- Multi-step form ---------- */
+let step=0;const fs=document.querySelectorAll('.fstep'),li=document.querySelectorAll('#steps li');
+document.querySelectorAll('.yn').forEach(y=>y.querySelectorAll('button').forEach(b=>b.onclick=()=>{y.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+function render(){fs.forEach((f,i)=>f.classList.toggle('on',i===step));li.forEach((l,i)=>{l.classList.toggle('on',i===step);l.classList.toggle('done',i<step)});
+  document.getElementById('bar').style.width=Math.min(100,(step+1)*33.4)+'%';
+  document.getElementById('back').style.visibility=step>0&&step<3?'visible':'hidden';
+  document.getElementById('next').textContent=step===2?'Submit Request ✓':'Continue →';
+  document.getElementById('factions').style.display=step===3?'none':'flex'}
+document.getElementById('next').onclick=()=>{if(step<3){step++;render();if(step===3)toast('Proposal request sent (demo only)')}};
+document.getElementById('back').onclick=()=>{if(step>0){step--;render()}};
+
+/* ---------- Toast ---------- */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2400)}
+
+/* ---------- Init ---------- */
+go(location.hash.slice(1)||'home',false);
+</script>
+</body>
+</html>
